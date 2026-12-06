@@ -1,0 +1,103 @@
+@import '@fontsource/fraunces/400.css';
+@import '@fontsource/fraunces/600.css';
+@import '@fontsource/atkinson-hyperlegible/400.css';
+@import '@fontsource/atkinson-hyperlegible/700.css';
+@import '@fontsource/noto-sans-kannada/400.css';
+@import '@fontsource/noto-sans-kannada/700.css';
+@import '@fontsource/noto-sans-devanagari/400.css';
+@import '@fontsource/noto-sans-devanagari/700.css';
+@import '@fontsource/noto-sans-tamil/400.css';
+@import '@fontsource/noto-sans-tamil/700.css';
+@import '@fontsource/noto-sans-telugu/400.css';
+@import '@fontsource/noto-sans-telugu/700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f6f1e7;
+  --surface: #fbf8f2;
+  --ink: #2a2522;
+  --ink-2: #5e554d;
+  --primary: #1f5c52;
+  --accent: #c0623d;
+  --alert: #a8322a;
+  --line: #e2d8c7;
+  --ts: 1;
+  color-scheme: light;
+}
+
+/* Text size control: 3 levels, elder screens only */
+.elder[data-ts='2'] { --ts: 1.15; }
+.elder[data-ts='3'] { --ts: 1.32; }
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Atkinson Hyperlegible', 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 { font-family: Fraunces, 'Noto Sans Kannada', 'Noto Sans Devanagari', 'Noto Sans Tamil', 'Noto Sans Telugu', Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+
+/* Indian scripts read better in Noto than in the serif */
+:lang(kn) h1, :lang(kn) h2, :lang(kn) h3 { font-family: 'Noto Sans Kannada', sans-serif; font-weight: 700; letter-spacing: 0; }
+:lang(hi) h1, :lang(hi) h2, :lang(hi) h3 { font-family: 'Noto Sans Devanagari', sans-serif; font-weight: 700; letter-spacing: 0; }
+:lang(ta) h1, :lang(ta) h2, :lang(ta) h3 { font-family: 'Noto Sans Tamil', sans-serif; font-weight: 700; letter-spacing: 0; }
+:lang(te) h1, :lang(te) h2, :lang(te) h3 { font-family: 'Noto Sans Telugu', sans-serif; font-weight: 700; letter-spacing: 0; }
+
+*:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+button { -webkit-tap-highlight-color: transparent; }
+
+/* Elder buttons: no hover effects at all, only a pressed state */
+.elder button:active, .elder a:active { transform: translateY(1px); }
+
+@layer components {
+  .btn-primary { @apply inline-flex items-center justify-center gap-3 rounded-soft bg-primary px-6 text-surface font-bold min-h-tap; }
+  .btn-quiet { @apply inline-flex items-center justify-center gap-3 rounded-soft border border-line bg-surface px-6 text-ink font-bold min-h-tap; }
+  .rule { @apply border-t border-line; }
+  .card { @apply rounded-soft border border-line bg-surface; }
+  .eyebrow { @apply text-sm uppercase tracking-[0.08em] text-ink2 font-bold; }
+}
+
+/* Skeletons: shaped like content, a slow breathing fade, not a shimmer gradient */
+.skel { background: var(--line); border-radius: 10px; animation: breathe 1.6s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+/* SOS hold ring */
+.sos-ring { transition: stroke-dashoffset 0.05s linear; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .skel { animation: none; opacity: 0.8; }
+}
+
+/* Printable pages (doctor summary, weekly report, Memory Book) */
+@media print {
+  body { background: #fbf8f2; }
+  .no-print { display: none !important; }
+  .print-page { box-shadow: none !important; border: 0 !important; max-width: none !important; padding: 0 !important; }
+  @page { margin: 16mm; }
+}
+
+/* Elder screens: labels are never small or grey */
+.elder .eyebrow { font-size: calc(1.25rem * var(--ts, 1)); color: var(--ink); letter-spacing: 0.04em; }
+
+/* Focus moved to <main> on navigation for screen readers: no visible ring there */
+main[tabindex='-1']:focus, main[tabindex='-1']:focus-visible { outline: none; }
+
+/* Colourful touches for the login, the family tiles and Shanta's home */
+.bg-aurora { background: radial-gradient(circle at 15% 10%, #ffd9a8 0, transparent 40%), radial-gradient(circle at 90% 20%, #bfe3ff 0, transparent 40%), radial-gradient(circle at 70% 95%, #d9c7ff 0, transparent 45%), radial-gradient(circle at 5% 90%, #c6f0d4 0, transparent 40%), #fff8ec; }
+.bg-sky-home { background: linear-gradient(180deg, #bfe6ff 0%, #ffe9c7 55%, #ffd1b8 100%); }
+.tile-lift { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+.tile-lift:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(42, 37, 34, 0.18); }
+.tile-lift:active { transform: translateY(0); }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.floaty { animation: floaty 3.6s ease-in-out infinite; }
+@keyframes pulse-ring { 0% { transform: scale(0.9); opacity: 0.6; } 100% { transform: scale(1.5); opacity: 0; } }
+.pulse-ring { animation: pulse-ring 2.2s ease-out infinite; }

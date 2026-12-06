@@ -1,0 +1,1 @@
+var e=[`morning`,`afternoon`,`evening`,`night`];export{e as t};

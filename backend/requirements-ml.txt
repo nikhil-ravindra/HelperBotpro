@@ -1,0 +1,2 @@
+# Embeddings for memory pattern tracking (about 500 MB with torch, CPU is fine)
+sentence-transformers>=3.0
