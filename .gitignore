@@ -7,3 +7,7 @@ __pycache__/
 .pytest_cache/
 backend/media/
 *.tsbuildinfo
+
+# other local clones sitting in this folder
+HelperBotpro/
+elderhelp/
